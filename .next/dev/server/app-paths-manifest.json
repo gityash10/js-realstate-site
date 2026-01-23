@@ -1,7 +1,7 @@
 {
+  "/admin/change-password/page": "app/admin/change-password/page.js",
   "/admin/dashboard/page": "app/admin/dashboard/page.js",
+  "/admin/forgot-password/page": "app/admin/forgot-password/page.js",
   "/admin/login/page": "app/admin/login/page.js",
-  "/page": "app/page.js",
-  "/properties/[id]/page": "app/properties/[id]/page.js",
-  "/properties/page": "app/properties/page.js"
+  "/page": "app/page.js"
 }

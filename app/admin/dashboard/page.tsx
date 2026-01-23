@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
+import { supabase } from "@/lib/supabase"
 import AdminHeader from "@/components/admin/admin-header"
 import PropertyManagement from "@/components/admin/property-management"
 import InquiryManagement from "@/components/admin/inquiry-management"
@@ -12,12 +13,19 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState<"properties" | "inquiries">("properties")
 
   useEffect(() => {
-    const token = localStorage.getItem("adminToken")
-    if (!token) {
-      router.push("/admin/login")
-    } else {
-      setIsAuthenticated(true)
+    const checkAuth = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession()
+
+      if (!session) {
+        router.push("/admin/login")
+      } else {
+        setIsAuthenticated(true)
+      }
     }
+
+    checkAuth()
   }, [router])
 
   if (!isAuthenticated) {

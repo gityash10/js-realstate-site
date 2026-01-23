@@ -5,6 +5,7 @@ import type React from "react"
 import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { AlertCircle } from "lucide-react"
+import { supabase } from "@/lib/supabase"
 
 export default function LoginForm() {
   const router = useRouter()
@@ -29,17 +30,23 @@ export default function LoginForm() {
     setIsLoading(true)
 
     try {
-      // TODO: Replace with actual API call to authenticate admin
-      // For now, using mock credentials: admin@jainsonrealtech.com / admin123
-      if (formData.email === "admin@jainsonrealtech.com" && formData.password === "admin123") {
-        // Store auth token in localStorage (in production, use secure HTTP-only cookies)
-        localStorage.setItem("adminToken", "mock-token-" + Date.now())
-        router.push("/admin/dashboard")
-      } else {
-        setError("Invalid email or password")
+      const { error: authError } = await supabase.auth.signInWithPassword({
+        email: formData.email,
+        password: formData.password,
+      })
+
+      if (authError) {
+        throw authError
       }
+
+      router.push("/admin/dashboard")
+      router.refresh()
     } catch (err) {
-      setError("An error occurred. Please try again.")
+      if (err instanceof Error) {
+        setError(err.message)
+      } else {
+        setError("An error occurred. Please try again.")
+      }
     } finally {
       setIsLoading(false)
     }
@@ -68,7 +75,12 @@ export default function LoginForm() {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold mb-2">Password</label>
+        <div className="flex items-center justify-between mb-2">
+          <label className="text-sm font-semibold">Password</label>
+          <a href="/admin/forgot-password" className="text-sm text-primary hover:underline">
+            Forgot Password?
+          </a>
+        </div>
         <input
           type="password"
           name="password"
