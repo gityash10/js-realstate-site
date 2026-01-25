@@ -20,6 +20,9 @@ export default function Header() {
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex gap-8 items-center">
+            <Link href="/" className="text-foreground hover:text-primary transition">
+              Home
+            </Link>
             <Link href="/properties" className="text-foreground hover:text-primary transition">
               Properties
             </Link>
@@ -46,6 +49,9 @@ export default function Header() {
         {/* Mobile Navigation */}
         {menuOpen && (
           <nav className="md:hidden pb-4 flex flex-col gap-4">
+            <Link href="/" className="text-foreground hover:text-primary transition">
+              Home
+            </Link>
             <Link href="/properties" className="text-foreground hover:text-primary transition">
               Properties
             </Link>

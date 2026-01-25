@@ -1,5 +1,6 @@
 import Header from "@/components/header"
 import Footer from "@/components/footer"
+import Image from "next/image"
 
 export default function AboutPage() {
   return (
@@ -28,7 +29,14 @@ export default function AboutPage() {
                 real estate goals.
               </p>
             </div>
-            <div className="bg-gradient-to-br from-primary/20 to-accent/20 h-64 rounded-lg"></div>
+            <div className="relative h-64 rounded-lg overflow-hidden">
+              <Image
+                src="/modern-luxury-house.png"
+                alt="Modern Luxury House"
+                fill
+                className="object-cover"
+              />
+            </div>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8 mb-20">
